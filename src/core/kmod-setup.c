@@ -40,13 +40,13 @@ static int match_modalias_recurse_dir_cb(
         r = read_one_line_file(path, &alias);
         if (r < 0) {
                 log_debug_errno(r, "Failed to read %s, ignoring: %m", path);
-                return RECURSE_DIR_LEAVE_DIRECTORY;
+                return RECURSE_DIR_CONTINUE;
         }
 
         if (startswith_strv(alias, modaliases))
                 return 1;
 
-        return RECURSE_DIR_LEAVE_DIRECTORY;
+        return RECURSE_DIR_CONTINUE;
 }
 
 static bool has_virtio_feature(const char *name, const char *syspath, char **modaliases) {
